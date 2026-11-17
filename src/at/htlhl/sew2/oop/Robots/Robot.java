@@ -34,4 +34,39 @@ public class Robot {
     public void setCanWalk(boolean canWalk) {
         this.canWalk = canWalk;
     }
+
+    public void charge() {
+        setEnergy(100);
+    }
+
+    public void charge(int amount) {
+        setEnergy(this.energy + amount);
+    }
+
+    public void charge (String batteryType) {
+        switch (batteryType) {
+            case ("small"):
+                charge(20);
+                break;
+            case ("medium"):
+                charge(50);
+                break;
+            case ("large"):
+                charge(100);
+                break;
+            default:
+                IO.println("Invalid batteryType");
+        }
+    }
+
+    public void move(int steps) {
+        if (steps * 10 <= this.energy && this.canWalk) {
+            this.energy =- steps * 10;
+            IO.println("Roboter" + this.color + " geht " + steps + " Schritt(e). Restenergie: " + this.energy);
+        } else IO.println("Roboter " + this.color + ": Bewegung nicht möglich!");
+    }
+
+    public void move() {
+        move(1);
+    }
 }
