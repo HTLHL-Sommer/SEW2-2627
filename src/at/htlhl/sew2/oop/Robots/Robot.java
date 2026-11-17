@@ -11,6 +11,14 @@ public class Robot {
         this.canWalk = canWalk;
     }
 
+    public Robot() {
+        this("grey" , 100, false);
+    }
+
+    public Robot(String color, int energy) {
+        this(color, energy, true);
+    }
+
     public String getColor() {
         return this.color.substring(0, 1).toUpperCase() + color.substring(1);
     }
