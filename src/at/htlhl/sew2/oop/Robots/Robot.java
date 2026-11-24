@@ -1,6 +1,9 @@
 package at.htlhl.sew2.oop.Robots;
 
 public class Robot {
+
+    public static int instanceCount = 0;
+
     private String color;
     private int energy;
     private boolean canWalk;
@@ -9,6 +12,7 @@ public class Robot {
         this.color = color;
         this.energy = energy;
         this.canWalk = canWalk;
+        instanceCount++;
     }
 
     public Robot() {
