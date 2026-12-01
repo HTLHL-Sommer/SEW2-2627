@@ -1,5 +1,7 @@
 package at.htlhl.sew2.oop;
 
+import java.time.LocalDate;
+
 public class CarDealer {
     void main() {
         Car vwTiguan = new Car();
@@ -26,10 +28,17 @@ public class CarDealer {
         fiatMultipla.setPower(-100);
         IO.println(fiatMultipla.getPower());
 
-        Wheel pirelli = new Wheel();
-        pirelli.setBrand("Pirelli SCORPION WINTER 3");
-        pirelli.setTireTread(22.3f);
-        pirelli.setType('a');
+        IO.println(fiatMultipla);
+        IO.println(vwPolo);
+        IO.println(vwTiguan);
 
+        Car fordFocus = new Car("Ford Focus", 125);
+
+        Wheel ContinentalPremiumContact7 =  new Wheel("Continental PremiumContact 7", 6.2, 'S', LocalDate.now());
+        IO.println(ContinentalPremiumContact7.getBrand());
+        IO.println(ContinentalPremiumContact7.getTireTread() + "mm");
+        IO.println(ContinentalPremiumContact7.getType());
+
+        IO.println(ContinentalPremiumContact7.getStringRepresentation());
     }
 }

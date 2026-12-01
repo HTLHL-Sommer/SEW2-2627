@@ -26,5 +26,21 @@ public class RobotGame {
         robot2.charge("large");
 
         IO.println(Robot.instanceCount);
+
+        IO.println(robot1.toString());
+        IO.println(robot2.toString());
+        IO.println(robot3.toString());
+
+        String[] parts = "blue;50;true".split(";");
+
+        String color = parts[0];
+        int energy = Integer.parseInt(parts[1]);
+        boolean canWalk = Boolean.parseBoolean(parts[2]);
+
+        Robot robot4 = Robot.valueOf("blue;50;true");
+        IO.println(robot4.toString());
+
+        Robot robot5 = Robot.valueOf("blue,50,true", ",");
+        IO.println(robot5.toString());
     }
 }

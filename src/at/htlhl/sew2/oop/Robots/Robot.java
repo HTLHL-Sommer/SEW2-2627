@@ -1,7 +1,7 @@
 package at.htlhl.sew2.oop.Robots;
 
 public class Robot {
-
+    public static final String SEPARATOR = ";";
     public static int instanceCount = 0;
 
     private String color;
@@ -16,15 +16,24 @@ public class Robot {
     }
 
     public Robot() {
-        this("grey" , 100, false);
+        this("grey", 100, false);
     }
 
     public Robot(String color, int energy) {
         this(color, energy, true);
     }
 
+    public static Robot valueOf(String data, String separator) {
+        String[] parts = data.split(separator);
+        return new Robot(parts[0], Integer.parseInt(parts[1]), Boolean.parseBoolean(parts[2]));
+    }
+
+    public static Robot valueOf(String data) {
+        return valueOf(data, SEPARATOR);
+    }
+
     public String getColor() {
-        return this.color.substring(0, 1).toUpperCase() + color.substring(1);
+        return this.color;
     }
 
     public void setColor(String color) {
@@ -55,7 +64,7 @@ public class Robot {
         setEnergy(this.energy + amount);
     }
 
-    public void charge (String batteryType) {
+    public void charge(String batteryType) {
         switch (batteryType) {
             case ("small"):
                 charge(20);
@@ -73,12 +82,17 @@ public class Robot {
 
     public void move(int steps) {
         if (steps * 10 <= this.energy && this.canWalk) {
-            this.energy =- steps * 10;
+            this.energy = -steps * 10;
             IO.println("Roboter" + this.color + " geht " + steps + " Schritt(e). Restenergie: " + this.energy);
         } else IO.println("Roboter " + this.color + ": Bewegung nicht möglich!");
     }
 
     public void move() {
         move(1);
+    }
+
+    @Override
+    public String toString() {
+        return "";
     }
 }
